@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react'
+import { useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Float, MeshTransmissionMaterial, Environment, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
@@ -10,15 +10,15 @@ function GlassCapsule() {
   useFrame((state) => {
     if (!meshRef.current) return
     const t = state.clock.elapsedTime
-    meshRef.current.rotation.y = t * 0.15
-    meshRef.current.rotation.x = Math.sin(t * 0.2) * 0.1
-    meshRef.current.position.y = Math.sin(t * 0.3) * 0.2
-    meshRef.current.rotation.z = THREE.MathUtils.lerp(meshRef.current.rotation.z, mouse.x * 0.2, 0.05)
+    meshRef.current.rotation.y = t * 0.1
+    meshRef.current.rotation.x = Math.sin(t * 0.15) * 0.05
+    meshRef.current.position.y = Math.sin(t * 0.2) * 0.15
+    meshRef.current.rotation.z = THREE.MathUtils.lerp(meshRef.current.rotation.z, mouse.x * 0.1, 0.03)
   })
 
   return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <mesh ref={meshRef} scale={[1, 1.8, 1]}>
+    <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.8}>
+      <mesh ref={meshRef} scale={[0.7, 1.3, 0.7]} position={[0, 0, -1]}>
         <capsuleGeometry args={[1, 2, 32, 64]} />
         <MeshTransmissionMaterial
           backside
@@ -50,13 +50,13 @@ function FloatingShape({ position, scale, color, speed }) {
   useFrame((state) => {
     if (!meshRef.current) return
     const t = state.clock.elapsedTime * speed
-    meshRef.current.rotation.x = t * 0.3
-    meshRef.current.rotation.y = t * 0.2
-    meshRef.current.position.y = position[1] + Math.sin(t) * 0.3
+    meshRef.current.rotation.x = t * 0.2
+    meshRef.current.rotation.y = t * 0.15
+    meshRef.current.position.y = position[1] + Math.sin(t) * 0.2
   })
 
   return (
-    <Float speed={speed} rotationIntensity={0.3} floatIntensity={0.5}>
+    <Float speed={speed} rotationIntensity={0.2} floatIntensity={0.4}>
       <mesh ref={meshRef} position={position} scale={scale}>
         <icosahedronGeometry args={[1, 1]} />
         <MeshTransmissionMaterial
@@ -80,18 +80,18 @@ function LightBeams() {
 
   useFrame((state) => {
     if (!beamsRef.current) return
-    beamsRef.current.rotation.z = state.clock.elapsedTime * 0.05
+    beamsRef.current.rotation.z = state.clock.elapsedTime * 0.03
   })
 
   return (
-    <group ref={beamsRef}>
+    <group ref={beamsRef} position={[0, 0, -3]}>
       {[...Array(6)].map((_, i) => (
-        <mesh key={i} rotation={[0, 0, (i * Math.PI) / 3]} position={[0, 0, -2]}>
-          <planeGeometry args={[0.02, 15]} />
+        <mesh key={i} rotation={[0, 0, (i * Math.PI) / 3]}>
+          <planeGeometry args={[0.015, 12]} />
           <meshBasicMaterial
             color={i % 2 === 0 ? '#8B35FF' : '#536BFF'}
             transparent
-            opacity={0.15}
+            opacity={0.1}
             side={THREE.DoubleSide}
           />
         </mesh>
@@ -103,35 +103,34 @@ function LightBeams() {
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.2} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#8B35FF" />
-      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#536BFF" />
-      <pointLight position={[0, 5, 5]} intensity={0.8} color="#C7A5FF" />
+      <ambientLight intensity={0.15} />
+      <pointLight position={[10, 10, 10]} intensity={0.8} color="#8B35FF" />
+      <pointLight position={[-10, -10, -10]} intensity={0.4} color="#536BFF" />
+      <pointLight position={[0, 5, 5]} intensity={0.6} color="#C7A5FF" />
       <spotLight
         position={[0, 10, 0]}
         angle={0.3}
         penumbra={1}
-        intensity={2}
+        intensity={1.5}
         color="#8B35FF"
-        castShadow
       />
 
       <GlassCapsule />
       
-      <FloatingShape position={[-3, 1, -2]} scale={0.4} color="#536BFF" speed={1.5} />
-      <FloatingShape position={[3, -1, -1]} scale={0.3} color="#8B35FF" speed={2} />
-      <FloatingShape position={[-2, -2, 0]} scale={0.25} color="#C7A5FF" speed={1.8} />
-      <FloatingShape position={[2.5, 2, -3]} scale={0.35} color="#8B35FF" speed={1.2} />
+      <FloatingShape position={[-4, 1.5, -3]} scale={0.25} color="#536BFF" speed={1.2} />
+      <FloatingShape position={[4, -1, -2]} scale={0.2} color="#8B35FF" speed={1.5} />
+      <FloatingShape position={[-3, -2, -1]} scale={0.18} color="#C7A5FF" speed={1.3} />
+      <FloatingShape position={[3.5, 2, -4]} scale={0.22} color="#8B35FF" speed={1} />
 
       <LightBeams />
 
       <Sparkles
-        count={100}
-        scale={[10, 10, 5]}
-        size={2}
-        speed={0.3}
+        count={80}
+        scale={[12, 8, 6]}
+        size={1.5}
+        speed={0.2}
         color="#C7A5FF"
-        opacity={0.5}
+        opacity={0.4}
       />
 
       <Environment preset="night" />
@@ -143,7 +142,7 @@ export default function Hero3D() {
   return (
     <div className="absolute inset-0 z-0">
       <Canvas
-        camera={{ position: [0, 0, 6], fov: 45 }}
+        camera={{ position: [0, 0, 7], fov: 40 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}

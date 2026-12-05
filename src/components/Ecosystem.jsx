@@ -10,14 +10,14 @@ function EcosystemShape({ type }) {
   useFrame((state) => {
     if (!meshRef.current) return
     const t = state.clock.elapsedTime
-    meshRef.current.rotation.x = t * 0.2
-    meshRef.current.rotation.y = t * 0.3
+    meshRef.current.rotation.x = t * 0.15
+    meshRef.current.rotation.y = t * 0.2
   })
 
   const geometries = {
-    innovation: <octahedronGeometry args={[1, 0]} />,
-    technology: <torusKnotGeometry args={[0.8, 0.3, 100, 16]} />,
-    community: <dodecahedronGeometry args={[1, 0]} />,
+    innovation: <octahedronGeometry args={[1.2, 0]} />,
+    technology: <torusKnotGeometry args={[0.9, 0.35, 100, 16]} />,
+    community: <dodecahedronGeometry args={[1.2, 0]} />,
   }
 
   const colors = {
@@ -27,8 +27,8 @@ function EcosystemShape({ type }) {
   }
 
   return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <mesh ref={meshRef}>
+    <Float speed={1.5} rotationIntensity={0.3} floatIntensity={0.6}>
+      <mesh ref={meshRef} scale={1.2}>
         {geometries[type]}
         <MeshTransmissionMaterial
           backside
@@ -48,11 +48,11 @@ function EcosystemShape({ type }) {
 
 function MiniCanvas({ type }) {
   return (
-    <div className="w-full h-48 mb-6">
-      <Canvas camera={{ position: [0, 0, 3], fov: 50 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.3} />
-        <pointLight position={[5, 5, 5]} intensity={1} color="#8B35FF" />
-        <pointLight position={[-5, -5, -5]} intensity={0.5} color="#536BFF" />
+    <div className="w-full h-56 mb-6 rounded-xl overflow-hidden">
+      <Canvas camera={{ position: [0, 0, 4], fov: 45 }} dpr={[1, 2]}>
+        <ambientLight intensity={0.4} />
+        <pointLight position={[5, 5, 5]} intensity={1.2} color="#8B35FF" />
+        <pointLight position={[-5, -5, -5]} intensity={0.6} color="#536BFF" />
         <EcosystemShape type={type} />
         <Environment preset="night" />
       </Canvas>
@@ -95,9 +95,9 @@ function EcosystemCard({ card, index }) {
       onMouseLeave={() => setHovered(false)}
     >
       <motion.div
-        className="glass rounded-3xl p-8 h-full relative overflow-hidden"
+        className="glass rounded-3xl p-6 h-full relative overflow-hidden"
         animate={{
-          scale: hovered ? 1.03 : 1,
+          scale: hovered ? 1.02 : 1,
           borderColor: hovered ? 'rgba(139, 53, 255, 0.3)' : 'rgba(255, 255, 255, 0.08)',
         }}
         transition={{ duration: 0.3 }}
@@ -110,7 +110,7 @@ function EcosystemCard({ card, index }) {
           <h3 className="text-2xl font-bold font-display text-white mb-3">
             {card.title}
           </h3>
-          <p className="text-lavender/50 leading-relaxed">
+          <p className="text-lavender/50 leading-relaxed text-sm">
             {card.description}
           </p>
 
