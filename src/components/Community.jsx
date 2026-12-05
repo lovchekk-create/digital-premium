@@ -102,12 +102,28 @@ export default function Community() {
               in the DIGITAL ecosystem.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <MagneticButton variant="primary">
-                Get Started
+              <MagneticButton variant="primary" onClick={() => window.open('https://pump.fun/coin/3hy3xQE1u9BrfdeHSsAshBhhKWs56e8vyzkwfMcDpump', '_blank')}>
+                Buy $DIGITAL
               </MagneticButton>
-              <MagneticButton variant="outline">
-                Read Documentation
+              <MagneticButton variant="outline" onClick={() => window.open('https://dexscreener.com/solana/3hy3xQE1u9BrfdeHSsAshBhhKWs56e8vyzkwfMcDpump', '_blank')}>
+                View Chart
               </MagneticButton>
+            </div>
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <p className="text-lavender/40 text-xs uppercase tracking-wider mb-2">Contract Address</p>
+              <div className="flex items-center justify-center gap-3">
+                <code className="text-neon-violet text-sm font-mono bg-white/5 px-4 py-2 rounded-lg">3hy3xQE1u9BrfdeHSsAshBhhKWs56e8vyzkwfMcDpump</code>
+                <button 
+                  onClick={() => navigator.clipboard.writeText('3hy3xQE1u9BrfdeHSsAshBhhKWs56e8vyzkwfMcDpump')}
+                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                  title="Copy contract"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-lavender/60">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>
