@@ -80,22 +80,26 @@ function TechStructure() {
       ))}
 
       {/* Connecting lines - outer */}
-      <Line
-        points={[...outerPoints, outerPoints[0]]}
-        color="#8B35FF"
-        lineWidth={0.5}
-        transparent
-        opacity={0.2}
-      />
+      {outerPoints.length > 0 && (
+        <Line
+          points={[...outerPoints, outerPoints[0]]}
+          color="#8B35FF"
+          lineWidth={0.5}
+          transparent
+          opacity={0.2}
+        />
+      )}
       
       {/* Connecting lines - inner */}
-      <Line
-        points={[...innerPoints, innerPoints[0]]}
-        color="#536BFF"
-        lineWidth={0.5}
-        transparent
-        opacity={0.2}
-      />
+      {innerPoints.length > 0 && (
+        <Line
+          points={[...innerPoints, innerPoints[0]]}
+          color="#536BFF"
+          lineWidth={0.5}
+          transparent
+          opacity={0.2}
+        />
+      )}
 
       {/* Center glow */}
       <mesh>

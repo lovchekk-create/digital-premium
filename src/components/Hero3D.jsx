@@ -46,13 +46,14 @@ function GlassCapsule() {
 
 function FloatingShape({ position, scale, color, speed }) {
   const meshRef = useRef()
+  const baseY = position[1]
 
   useFrame((state) => {
     if (!meshRef.current) return
     const t = state.clock.elapsedTime * speed
     meshRef.current.rotation.x = t * 0.2
     meshRef.current.rotation.y = t * 0.15
-    meshRef.current.position.y = position[1] + Math.sin(t) * 0.2
+    meshRef.current.position.y = baseY + Math.sin(t) * 0.2
   })
 
   return (
